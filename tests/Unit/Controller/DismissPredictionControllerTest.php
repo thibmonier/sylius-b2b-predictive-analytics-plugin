@@ -48,7 +48,7 @@ final class DismissPredictionControllerTest extends TestCase
 
     public function testRejectsAnonymousUser(): void
     {
-        $controller = $this->controller(user: null);
+        $controller = $this->controller();
 
         $this->expectException(AccessDeniedHttpException::class);
         $this->expectExceptionMessage('User not authenticated.');
@@ -70,7 +70,7 @@ final class DismissPredictionControllerTest extends TestCase
 
     public function testRejectsCustomerWithoutCompanyMember(): void
     {
-        $controller = $this->controller(user: $this->userWithCustomer(), member: null);
+        $controller = $this->controller(user: $this->userWithCustomer());
 
         $this->expectException(AccessDeniedHttpException::class);
         $this->expectExceptionMessage('Member or company not found.');
@@ -82,7 +82,7 @@ final class DismissPredictionControllerTest extends TestCase
     {
         $member = $this->createStub(CompanyMemberInterface::class);
         $member->method('getCompany')->willReturn($this->createStub(CompanyInterface::class));
-        $controller = $this->controller(user: $this->userWithCustomer(), member: $member, variant: null);
+        $controller = $this->controller(user: $this->userWithCustomer(), member: $member);
 
         $this->expectException(NotFoundHttpException::class);
         $this->expectExceptionMessage('Variant not found.');
