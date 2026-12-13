@@ -257,7 +257,7 @@ final class AlertBlockRenderingTest extends WebTestCase
         $dismissButtons = $crawler->filter('[data-test^="dismiss-form"] button');
         self::assertGreaterThanOrEqual(2, \count($dismissButtons));
 
-        $dismissButtons->each(function ($button) {
+        $dismissButtons->each(function ($button): void {
             $class = $button->attr('class');
             self::assertNotNull($class, 'Button must have a class attribute');
             self::assertStringContainsString('btn', $class);
